@@ -20,7 +20,7 @@ long Rational::gcd(long a, long b) {
     return a + b;
 }
 
-// сокащаем дробь
+
 void Rational::simplify() {
     if (num == 0) {
         den = 1;
@@ -30,29 +30,25 @@ void Rational::simplify() {
     num /= common;
     den /= common;
     
-    // Переносим минус в числитель, если он в знаменателе
     if (den < 0) {
         num = -num;
         den = -den;
     }
 }
 
-// Сложение: a/b + c/d = (ad + cb) / bd
+// a/b + c/d = (ad + cb) / bd
 Rational Rational::operator+(const Rational& other) const {
     return Rational(num * other.den + other.num * den, den * other.den);
 }
 
-// Вычитание
 Rational Rational::operator-(const Rational& other) const {
     return Rational(num * other.den - other.num * den, den * other.den);
 }
 
-// Умножение
 Rational Rational::operator*(const Rational& other) const {
     return Rational(num * other.num, den * other.den);
 }
 
-// Деление
 Rational Rational::operator/(const Rational& other) const {
     return Rational(num * other.den, den * other.num);
 }

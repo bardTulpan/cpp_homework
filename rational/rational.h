@@ -5,10 +5,10 @@
 
 class Rational {
 private:
-    long num; // числитель
-    long den; // знаменатель
+    long num; 
+    long den; 
 
-    // дополнительные функции
+ 
     void simplify(); 
     long gcd(long a, long b);
 
@@ -21,7 +21,6 @@ public:
     Rational operator*(const Rational& other) const;
     Rational operator/(const Rational& other) const;
 
-    // вывод
     friend std::ostream& operator<<(std::ostream& out, const Rational& r);
 };
 
