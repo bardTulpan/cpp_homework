@@ -218,6 +218,30 @@ void testPolynom() {
 }
 
 int main() {
-	testPolynom();
-	return 0;
+    std::vector<Function*> functions;
+
+    functions.push_back(new Parabola(2.0, -3.0, 1.0));
+    functions.push_back(new LinearFunction(2.0, 1.0));
+    functions.push_back(new Exponenta(2.0, 1.0, 0.0));
+    
+    functions.push_back(new Polynom({2.0, -3.0, 1.0, 5.0}));
+
+    for (Function* f : functions) {
+        f->printInfo(std::cout);
+        std::cout << " ---\n";
+        std::cout << "x=2.0: " << f->calculateValue(2.0) << "\n";
+        
+        Function* diff = f->differentiation();
+        std::cout << "Derivative: ";
+        diff->printInfo(std::cout);
+        std::cout << "\n\n";
+        
+        delete diff; 
+    }
+
+    for (Function* f : functions) {
+        delete f;
+    }
+
+    return 0;
 }
